@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smooth Key System</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="login-screen" class="screen">
+  <div class="card login-card">
+    <h1>Smooth <span>Key System</span></h1>
+    <p class="subtitle">Painel de administracao</p>
+    <input id="password-input" type="password" placeholder="Senha de admin" />
+    <button id="login-btn">Entrar</button>
+    <p id="login-error" class="error"></p>
+  </div>
+</div>
+
+<div id="dashboard-screen" class="screen hidden">
+  <header>
+    <h1>Smooth <span>Key System</span></h1>
+    <button id="logout-btn" class="ghost-btn">Sair</button>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <input id="search-input" type="text" placeholder="Buscar por key ou nota..." />
+      <button id="create-key-btn">+ Nova Key</button>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Status</th>
+            <th>HWID</th>
+            <th>Nota</th>
+            <th>Criada em</th>
+            <th>Expira em</th>
+            <th>Ultimo acesso</th>
+            <th>Acoes</th>
+          </tr>
+        </thead>
+        <tbody id="keys-tbody">
+        </tbody>
+      </table>
+      <p id="empty-state" class="empty hidden">Nenhuma key encontrada.</p>
+    </section>
+  </main>
+</div>
+
+<div id="create-modal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Criar nova key</h2>
+    <label>Nota (opcional)</label>
+    <input id="new-note" type="text" placeholder="Ex: cliente João" />
+    <label>Expira em (dias, opcional)</label>
+    <input id="new-expires" type="number" min="1" placeholder="Ex: 30" />
+    <div class="modal-actions">
+      <button id="cancel-create" class="ghost-btn">Cancelar</button>
+      <button id="confirm-create">Criar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
